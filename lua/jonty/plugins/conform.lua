@@ -28,6 +28,7 @@ return {
         rust = { 'rustfmt' },
         cpp = { 'clang-format' },
         c = { 'clang-format' },
+        swift = { 'swift' },
         -- Fallback if no other formatters
         ['_'] = { 'trim_whitespace', 'trim_newlines' },
       },
