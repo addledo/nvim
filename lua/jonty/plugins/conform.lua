@@ -47,6 +47,17 @@ return {
           stdin = true,
           -- }}}
         },
+        swift = {
+          -- {{{
+          -- Use global config unless the project has its own .swift-format
+          append_args = function(_, ctx)
+            if vim.fs.find('.swift-format', { upward = true, path = ctx.dirname })[1] then
+              return {}
+            end
+            return { '--configuration', vim.fn.expand '~/.config/swift-format/config.json' }
+          end,
+          -- }}}
+        },
         jamie = {
           -- {{{
           inherit = false,
